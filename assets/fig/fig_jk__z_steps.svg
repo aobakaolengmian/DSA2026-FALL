@@ -1,170 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 784" width="920" height="784">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
 <defs>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#90CAF9" stroke-width="2"/>
+  </pattern>
   <style>
-    .title { font: 700 18px PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif; fill: #1F3864; }
-    .step-t { font: 700 14px PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif; fill: #1F3864; }
+    .title { font: 700 16.5px PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif; fill: #1F3864; }
+    .subt { font: 700 13.5px PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif; fill: #1F3864; }
     .txt { font: 400 12.5px PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif; fill: #333333; }
-    .txt-b { font: 700 12.5px PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif; fill: #1F3864; }
-    .txt-o { font: 700 12.5px PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif; fill: #D84315; }
-    .txt-g { font: 700 12.5px PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif; fill: #2E7D32; }
     .txt-bl { font: 700 12.5px PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif; fill: #1565C0; }
-    .ch { font: 700 16px SF Mono, Menlo, Consolas, monospace; fill: #1A1A1A; text-anchor: middle; dominant-baseline: central; }
-    .idx { font: 400 11.5px SF Mono, Menlo, Consolas, monospace; fill: #666666; text-anchor: middle; }
+    .txt-p { font: 700 12.5px PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif; fill: #6A1B9A; }
+    .txt-g { font: 700 12.5px PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif; fill: #2E7D32; }
+    .idx { font: 600 13px SF Mono, Menlo, Consolas, monospace; fill: #1F2937; text-anchor: middle; }
+    .idx-p { font: 700 13px SF Mono, Menlo, Consolas, monospace; fill: #6A1B9A; text-anchor: middle; }
     .card { fill: #FFFFFF; stroke: #D8E0EC; stroke-width: 1.2; rx: 8; }
-    .note { fill: #F7F9FC; stroke: #CBD5E1; stroke-width: 1; rx: 6; }
+    .case-box { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.1; rx: 7; }
   </style>
 </defs>
-<rect x="0" y="0" width="920" height="784" fill="#FFFFFF" rx="10"/>
-<text x="24" y="34" class="title">Z 函数逐步图解：如何靠匹配框 [l, r) 等量代换“白嫖” z[i − l]</text>
-<rect x="18" y="48" width="884" height="132" class="card"/>
-<text x="34" y="72" class="step-t">步骤 1：i = 1（当前框 [0, 0) 为空，i ≥ r），只能从头暴力比</text>
-<rect x="44" y="108" width="44" height="34" fill="#E3F2FD" stroke="#1976D2" stroke-width="2" rx="5"/>
-<text x="66.0" y="126.0" class="ch">a</text>
-<text x="66.0" y="101" class="idx">0</text>
-<rect x="92" y="108" width="44" height="34" fill="#E3F2FD" stroke="#1976D2" stroke-width="2" rx="5"/>
-<text x="114.0" y="126.0" class="ch">a</text>
-<text x="114.0" y="101" class="idx">1</text>
-<rect x="140" y="108" width="44" height="34" fill="#FFEBEE" stroke="#C62828" stroke-width="2" rx="5"/>
-<text x="162.0" y="126.0" class="ch">b</text>
-<text x="162.0" y="101" class="idx">2</text>
-<rect x="188" y="108" width="44" height="34" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" rx="5"/>
-<text x="210.0" y="126.0" class="ch">x</text>
-<text x="210.0" y="101" class="idx">3</text>
-<rect x="236" y="108" width="44" height="34" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" rx="5"/>
-<text x="258.0" y="126.0" class="ch">a</text>
-<text x="258.0" y="101" class="idx">4</text>
-<rect x="284" y="108" width="44" height="34" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" rx="5"/>
-<text x="306.0" y="126.0" class="ch">a</text>
-<text x="306.0" y="101" class="idx">5</text>
-<rect x="332" y="108" width="44" height="34" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" rx="5"/>
-<text x="354.0" y="126.0" class="ch">b</text>
-<text x="354.0" y="101" class="idx">6</text>
-<rect x="380" y="108" width="44" height="34" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" rx="5"/>
-<text x="402.0" y="126.0" class="ch">x</text>
-<text x="402.0" y="101" class="idx">7</text>
-<rect x="428" y="108" width="44" height="34" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" rx="5"/>
-<text x="450.0" y="126.0" class="ch">a</text>
-<text x="450.0" y="101" class="idx">8</text>
-<text x="515" y="108" class="txt">拿 s[1..]（<tspan font-weight="700">a</tspan>bxa...）与 s[0..]（<tspan font-weight="700">a</tspan>abx...）比：</text>
-<text x="515" y="130" class="txt">第 1 位 a = a 匹配，第 2 位 b ≠ a 失配</text>
-<text x="515" y="154" class="txt-bl">→ 得 z[1] = 1，更新匹配框为 [l, r) = [1, 2)</text>
-<text x="44" y="166" class="txt">（随后 i = 2, 3 首字符 b/x 均不等于 s[0]=a，得 z[2] = z[3] = 0，框仍停在 [1, 2)）</text>
-<rect x="18" y="192" width="884" height="148" class="card"/>
-<text x="34" y="216" class="step-t">步骤 2：i = 4（i ≥ r = 2，仍在框外），暴力匹配出大框 [l, r) = [4, 9)</text>
-<rect x="44" y="266" width="44" height="34" fill="#E3F2FD" stroke="#1976D2" stroke-width="2" rx="5"/>
-<text x="66.0" y="284.0" class="ch">a</text>
-<text x="66.0" y="259" class="idx">0</text>
-<rect x="92" y="266" width="44" height="34" fill="#E3F2FD" stroke="#1976D2" stroke-width="2" rx="5"/>
-<text x="114.0" y="284.0" class="ch">a</text>
-<text x="114.0" y="259" class="idx">1</text>
-<rect x="140" y="266" width="44" height="34" fill="#E3F2FD" stroke="#1976D2" stroke-width="2" rx="5"/>
-<text x="162.0" y="284.0" class="ch">b</text>
-<text x="162.0" y="259" class="idx">2</text>
-<rect x="188" y="266" width="44" height="34" fill="#E3F2FD" stroke="#1976D2" stroke-width="2" rx="5"/>
-<text x="210.0" y="284.0" class="ch">x</text>
-<text x="210.0" y="259" class="idx">3</text>
-<rect x="236" y="266" width="44" height="34" fill="#BBDEFB" stroke="#1565C0" stroke-width="2" rx="5"/>
-<text x="258.0" y="284.0" class="ch">a</text>
-<text x="258.0" y="259" class="idx">4</text>
-<rect x="284" y="266" width="44" height="34" fill="#BBDEFB" stroke="#1565C0" stroke-width="2" rx="5"/>
-<text x="306.0" y="284.0" class="ch">a</text>
-<text x="306.0" y="259" class="idx">5</text>
-<rect x="332" y="266" width="44" height="34" fill="#BBDEFB" stroke="#1565C0" stroke-width="2" rx="5"/>
-<text x="354.0" y="284.0" class="ch">b</text>
-<text x="354.0" y="259" class="idx">6</text>
-<rect x="380" y="266" width="44" height="34" fill="#BBDEFB" stroke="#1565C0" stroke-width="2" rx="5"/>
-<text x="402.0" y="284.0" class="ch">x</text>
-<text x="402.0" y="259" class="idx">7</text>
-<rect x="428" y="266" width="44" height="34" fill="#BBDEFB" stroke="#1565C0" stroke-width="2" rx="5"/>
-<text x="450.0" y="284.0" class="ch">a</text>
-<text x="450.0" y="259" class="idx">8</text>
-<path d="M 44 252 L 44 242 L 280 242 L 280 252" fill="none" stroke="#1976D2" stroke-width="1.8"/>
-<path d="M 236 306 L 236 316 L 472 316 L 472 306" fill="none" stroke="#1565C0" stroke-width="2"/>
-<text x="162" y="236" class="txt-bl" text-anchor="middle">开头 s[0..4] = "aabxa"</text>
-<text x="354" y="332" class="txt-bl" text-anchor="middle">框内 s[4..8] = "aabxa"（与开头逐字相等！）</text>
-<text x="515" y="268" class="txt">s[4..8] 与 s[0..4] 连续 5 位完全一致：</text>
-<text x="515" y="292" class="txt-bl">→ 得 z[4] = 5，更新最右框 [l, r) = [4, 9)</text>
-<text x="515" y="316" class="txt">此时已知“框内任意一段”都等于开头对应段</text>
-<rect x="18" y="352" width="884" height="224" class="card"/>
-<text x="34" y="376" class="step-t">步骤 3：i = 5（落在框 [4, 9) 内！i &lt; r），上下对齐直接白嫖 z[i − l] = z[1]</text>
-<text x="150" y="399" class="txt-o">镜像 i − l = 1（已算得 z[1] = 1）</text>
-<text x="44" y="446" class="txt-b">开头 s[0..4]：</text>
-<rect x="150" y="426" width="44" height="34" fill="#E3F2FD" stroke="#90CAF9" stroke-width="2" rx="5"/>
-<text x="172.0" y="444.0" class="ch">a</text>
-<text x="172.0" y="419" class="idx">0</text>
-<rect x="198" y="426" width="44" height="34" fill="#FFE0B2" stroke="#E65100" stroke-width="2" rx="5"/>
-<text x="220.0" y="444.0" class="ch">a</text>
-<text x="220.0" y="419" class="idx">1</text>
-<rect x="246" y="426" width="44" height="34" fill="#FFE0B2" stroke="#E65100" stroke-width="2" rx="5"/>
-<text x="268.0" y="444.0" class="ch">b</text>
-<text x="268.0" y="419" class="idx">2</text>
-<rect x="294" y="426" width="44" height="34" fill="#FFE0B2" stroke="#E65100" stroke-width="2" rx="5"/>
-<text x="316.0" y="444.0" class="ch">x</text>
-<text x="316.0" y="419" class="idx">3</text>
-<rect x="342" y="426" width="44" height="34" fill="#FFE0B2" stroke="#E65100" stroke-width="2" rx="5"/>
-<text x="364.0" y="444.0" class="ch">a</text>
-<text x="364.0" y="419" class="idx">4</text>
-<text x="44" y="520" class="txt-b">框内 s[4..8]：</text>
-<rect x="150" y="500" width="44" height="34" fill="#E3F2FD" stroke="#90CAF9" stroke-width="2" rx="5"/>
-<text x="172.0" y="518.0" class="ch">a</text>
-<text x="172.0" y="493" class="idx">4</text>
-<rect x="198" y="500" width="44" height="34" fill="#FFE0B2" stroke="#E65100" stroke-width="2" rx="5"/>
-<text x="220.0" y="518.0" class="ch">a</text>
-<text x="220.0" y="493" class="idx">5</text>
-<rect x="246" y="500" width="44" height="34" fill="#FFE0B2" stroke="#E65100" stroke-width="2" rx="5"/>
-<text x="268.0" y="518.0" class="ch">b</text>
-<text x="268.0" y="493" class="idx">6</text>
-<rect x="294" y="500" width="44" height="34" fill="#FFE0B2" stroke="#E65100" stroke-width="2" rx="5"/>
-<text x="316.0" y="518.0" class="ch">x</text>
-<text x="316.0" y="493" class="idx">7</text>
-<rect x="342" y="500" width="44" height="34" fill="#FFE0B2" stroke="#E65100" stroke-width="2" rx="5"/>
-<text x="364.0" y="518.0" class="ch">a</text>
-<text x="364.0" y="493" class="idx">8</text>
-<line x1="220" y1="461" x2="220" y2="483" stroke="#E65100" stroke-width="1.5" stroke-dasharray="3,2"/>
-<text x="220" y="476" class="txt-o" text-anchor="middle">=</text>
-<line x1="268" y1="461" x2="268" y2="483" stroke="#E65100" stroke-width="1.5" stroke-dasharray="3,2"/>
-<text x="268" y="476" class="txt-o" text-anchor="middle">=</text>
-<line x1="316" y1="461" x2="316" y2="483" stroke="#E65100" stroke-width="1.5" stroke-dasharray="3,2"/>
-<text x="316" y="476" class="txt-o" text-anchor="middle">=</text>
-<line x1="364" y1="461" x2="364" y2="483" stroke="#E65100" stroke-width="1.5" stroke-dasharray="3,2"/>
-<text x="364" y="476" class="txt-o" text-anchor="middle">=</text>
-<text x="150" y="558" class="txt-o">当前 i = 5，框内剩余宽度 r − i = 9 − 5 = 4</text>
-<rect x="436" y="406" width="446" height="148" class="note"/>
-<text x="454" y="432" class="txt-b">为什么能直接用 z[1] ？</text>
-<text x="454" y="458" class="txt">1. 橙色两段逐字相等：s[5..8] = s[1..4] = "abxa"</text>
-<text x="454" y="484" class="txt">2. 所以在框内（4 位内），拿 s[5..] 跟 s[0..] 比，</text>
-<text x="470" y="504" class="txt">结果和拿 s[1..] 跟 s[0..] 比<tspan font-weight="700" fill="#D84315">完全一样</tspan>！</text>
-<text x="454" y="532" class="txt-o">3. z[1] = 1 &lt; 4 ⇒ 直接白嫖 z[5] = 1（0 次新比较）</text>
-<rect x="18" y="588" width="884" height="178" class="card"/>
-<text x="34" y="612" class="step-t">步骤 4：如果白嫖碰到框右界（z[i − l] ≥ r − i）怎么办？例：s = "abababa"</text>
-<rect x="44" y="654" width="44" height="34" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2" rx="5"/>
-<text x="66.0" y="672.0" class="ch">a</text>
-<text x="66.0" y="647" class="idx">0</text>
-<rect x="92" y="654" width="44" height="34" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2" rx="5"/>
-<text x="114.0" y="672.0" class="ch">b</text>
-<text x="114.0" y="647" class="idx">1</text>
-<rect x="140" y="654" width="44" height="34" fill="#E3F2FD" stroke="#1976D2" stroke-width="2" rx="5"/>
-<text x="162.0" y="672.0" class="ch">a</text>
-<text x="162.0" y="647" class="idx">2</text>
-<rect x="188" y="654" width="44" height="34" fill="#E3F2FD" stroke="#1976D2" stroke-width="2" rx="5"/>
-<text x="210.0" y="672.0" class="ch">b</text>
-<text x="210.0" y="647" class="idx">3</text>
-<rect x="236" y="654" width="44" height="34" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2" rx="5"/>
-<text x="258.0" y="672.0" class="ch">a</text>
-<text x="258.0" y="647" class="idx">4</text>
-<rect x="284" y="654" width="44" height="34" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2" rx="5"/>
-<text x="306.0" y="672.0" class="ch">b</text>
-<text x="306.0" y="647" class="idx">5</text>
-<rect x="332" y="654" width="44" height="34" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2" rx="5"/>
-<text x="354.0" y="672.0" class="ch">a</text>
-<text x="354.0" y="647" class="idx">6</text>
-<rect x="380" y="654" width="56" height="34" fill="#FAFAFA" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4,3" rx="5"/>
-<text x="408" y="675" class="idx" font-size="12">r 之外?</text>
-<text x="44" y="716" class="txt-bl">原框 [l, r) = [2, 7)，镜像 i − l = 2（已知 z[2] = 5）</text>
-<text x="44" y="740" class="txt-g">当前 i = 4：先白嫖 min(r − i, z[2]) = min(3, 5) = 3 位</text>
-<rect x="466" y="630" width="416" height="118" class="note"/>
-<text x="484" y="656" class="txt-b">为什么必须取 min(r − i, z[i − l])？</text>
-<text x="484" y="682" class="txt">• 框内 [4, 7) 这 3 位保证相等，可直接跳过；</text>
-<text x="484" y="704" class="txt">• 框外 s[r..] 还没看过，再从 r 起用 while 试探扩展；</text>
-<text x="484" y="728" class="txt-g">• 每多匹配 1 位，r 就右移 1 格 ⇒ 总时间严格 O(n)！</text>
+<rect x="0" y="0" width="900" height="500" fill="#FFFFFF" rx="10"/>
+<text x="24" y="34" class="title">Z 函数核心原理：最右匹配段 [l, r) 与区间内镜像子段</text>
+<rect x="18" y="48" width="864" height="242" class="card"/>
+<rect x="60" y="128" width="780" height="48" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8" rx="4"/>
+<rect x="60" y="128" width="250" height="48" fill="#E3F2FD"/>
+<rect x="60" y="128" width="250" height="48" fill="url(#hatch)" opacity="0.65"/>
+<rect x="430" y="128" width="250" height="48" fill="#E3F2FD"/>
+<rect x="430" y="128" width="250" height="48" fill="url(#hatch)" opacity="0.65"/>
+<rect x="190" y="128" width="120" height="48" fill="#EDE7F6" fill-opacity="0.88" stroke="#7B1FA2" stroke-width="2.6"/>
+<rect x="560" y="128" width="120" height="48" fill="#EDE7F6" fill-opacity="0.88" stroke="#7B1FA2" stroke-width="2.6"/>
+<line x1="430" y1="128" x2="430" y2="176" stroke="#1565C0" stroke-width="2"/>
+<line x1="310" y1="128" x2="310" y2="176" stroke="#7B1FA2" stroke-width="2.4"/>
+<line x1="680" y1="128" x2="680" y2="176" stroke="#7B1FA2" stroke-width="2.4"/>
+<text x="250" y="157" class="txt-p" text-anchor="middle">s[i−l .. r−l−1]</text>
+<text x="620" y="157" class="txt-p" text-anchor="middle">s[i .. r−1]</text>
+<path d="M 60 104 L 60 94 L 310 94 L 310 104" fill="none" stroke="#1565C0" stroke-width="1.8"/>
+<path d="M 430 104 L 430 94 L 680 94 L 680 104" fill="none" stroke="#1565C0" stroke-width="1.8"/>
+<path d="M 185 94 L 185 74 L 555 74 L 555 94" fill="none" stroke="#1565C0" stroke-width="1.6" stroke-dasharray="5,3"/>
+<rect x="242" y="60" width="256" height="24" fill="#FFFFFF"/>
+<text x="370" y="77" class="txt-bl" text-anchor="middle">已知匹配段：s[l .. r−1] = s[0 .. r−l−1]</text>
+<text x="310" y="122" class="idx">r−l−1</text>
+<text x="430" y="122" class="idx">l</text>
+<text x="680" y="122" class="idx">r−1</text>
+<text x="60" y="196" class="idx">0</text>
+<text x="190" y="196" class="idx-p">i−l</text>
+<text x="560" y="196" class="idx-p">i</text>
+<text x="840" y="196" class="idx">n</text>
+<path d="M 250 184 L 250 236 L 620 236 L 620 184" fill="none" stroke="#7B1FA2" stroke-width="1.8"/>
+<rect x="262" y="222" width="346" height="26" fill="#FFFFFF"/>
+<text x="435" y="240" class="txt-p" text-anchor="middle">两紫色子段长度均为 r − i，且逐字相等</text>
+<text x="450" y="274" class="txt" text-anchor="middle">因此在长度为 r − i 的范围内，s[i..] 与 s[0..] 的匹配情况，完全等价于 s[i−l..] 与 s[0..] 的匹配情况（即已知的 z[i−l]）。</text>
+<rect x="18" y="304" width="424" height="178" class="case-box"/>
+<text x="34" y="330" class="subt">情形 1：z[i − l] &lt; r − i（匹配未触及紫色框右界）</text>
+<rect x="38" y="348" width="210" height="32" fill="#EDE7F6" stroke="#7B1FA2" stroke-width="2" rx="4"/>
+<rect x="38" y="348" width="120" height="32" fill="#CE93D8" fill-opacity="0.7" stroke="#6A1B9A" stroke-width="1.8" rx="4"/>
+<text x="98" y="369" class="txt-p" text-anchor="middle">匹配长 z[i−l]</text>
+<text x="196" y="369" class="txt" text-anchor="middle">失配</text>
+<text x="38" y="398" class="idx-p">i</text>
+<text x="248" y="398" class="idx">r</text>
+<text x="34" y="424" class="txt">镜像位置在紫色框内部就已失配，当前位置同样在</text>
+<text x="34" y="444" class="txt">同一偏移处失配。直接得出：</text>
+<text x="34" y="468" class="txt-p">z[i] = z[i − l]（无需再做字符比较，框 [l, r) 不变）</text>
+<rect x="458" y="304" width="424" height="178" class="case-box"/>
+<text x="474" y="330" class="subt">情形 2：z[i − l] ≥ r − i（匹配触及或超过右界 r）</text>
+<rect x="478" y="348" width="170" height="32" fill="#CE93D8" fill-opacity="0.7" stroke="#6A1B9A" stroke-width="2" rx="4"/>
+<text x="563" y="369" class="txt-p" text-anchor="middle">框内保底 r − i 位</text>
+<rect x="648" y="348" width="130" height="32" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.8" stroke-dasharray="4,3" rx="4"/>
+<text x="713" y="369" class="txt-g" text-anchor="middle">框外逐位扩展</text>
+<text x="478" y="398" class="idx-p">i</text>
+<text x="648" y="398" class="idx">r</text>
+<text x="474" y="424" class="txt">紫色框内的 r − i 位必然匹配，但 r 之外尚未考察。</text>
+<text x="474" y="444" class="txt">先置初值 z[i] = r − i，再从 r 起向右逐位比较；</text>
+<text x="474" y="468" class="txt-g">若扩展成功则右移 r ⇒ r 单调不减，总时间 O(n)</text>
 </svg>
