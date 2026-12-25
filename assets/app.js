@@ -84,6 +84,13 @@ function buildToc(m){
   nav.querySelectorAll('.toc-tog').forEach(function(b){
     b.onclick = function(){ var n = b.parentNode.parentNode; n.classList.toggle('open'); if(n.classList.contains('open')) delete n.dataset.userClosed; else n.dataset.userClosed = 1; };
   });
+  nav.querySelectorAll('a[data-sec]').forEach(function(a){
+    a.onclick = function(e){
+      if(decodeURIComponent(location.hash) === a.getAttribute('href')){
+        e.preventDefault(); route();
+      }
+    };
+  });
   return nav;
 }
 var curDoc = null;
@@ -120,6 +127,28 @@ addEventListener('scroll', function(){ if(spyT) return; spyT = setTimeout(functi
 
 /* ---------- 路由 ---------- */
 function flash(el){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+var jumpToken = 0;
+function jumpTo(el){
+  var tok = ++jumpToken;
+  var cancel = function(){ jumpToken++; cleanup(); };
+  var cleanup = function(){
+    removeEventListener('wheel', cancel);
+    removeEventListener('touchstart', cancel);
+    removeEventListener('keydown', cancel);
+  };
+  addEventListener('wheel', cancel, {passive: true, once: true});
+  addEventListener('touchstart', cancel, {passive: true, once: true});
+  addEventListener('keydown', cancel, {passive: true, once: true});
+  var go = function(){ if(tok === jumpToken) el.scrollIntoView(); };
+  go(); flash(el);
+  var pane = el.closest('.doc-pane');
+  if(pane){
+    pane.querySelectorAll('img').forEach(function(img){
+      if(!img.complete) img.addEventListener('load', go, {once: true});
+    });
+  }
+  setTimeout(function(){ go(); cleanup(); }, 450);
+}
 function route(){
   var h = decodeURIComponent(location.hash.slice(1)) || 'home';
   var parts = h.split('/'), id = parts[0], sec = parts[1];
@@ -130,7 +159,7 @@ function route(){
   load(id, function(){
     if(sec){
       var el = document.getElementById(sec);
-      if(el){ el.scrollIntoView(); flash(el); }
+      if(el){ jumpTo(el); }
     } else scrollTo(0, 0);
     spy();
   });
