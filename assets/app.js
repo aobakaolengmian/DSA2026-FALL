@@ -129,25 +129,32 @@ addEventListener('scroll', function(){ if(spyT) return; spyT = setTimeout(functi
 function flash(el){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 var jumpToken = 0;
 function jumpTo(el){
-  var tok = ++jumpToken;
-  var cancel = function(){ jumpToken++; cleanup(); };
+  var tok = ++jumpToken, imgs = [];
+  var go = function(){ if(tok === jumpToken) el.scrollIntoView(); };
   var cleanup = function(){
     removeEventListener('wheel', cancel);
     removeEventListener('touchstart', cancel);
+    removeEventListener('pointerdown', cancel);
     removeEventListener('keydown', cancel);
+    imgs.forEach(function(img){ img.removeEventListener('load', go); });
+    imgs = [];
   };
+  var cancel = function(){ if(tok === jumpToken) jumpToken++; cleanup(); };
   addEventListener('wheel', cancel, {passive: true, once: true});
   addEventListener('touchstart', cancel, {passive: true, once: true});
+  addEventListener('pointerdown', cancel, {passive: true, once: true});
   addEventListener('keydown', cancel, {passive: true, once: true});
-  var go = function(){ if(tok === jumpToken) el.scrollIntoView(); };
   go(); flash(el);
   var pane = el.closest('.doc-pane');
   if(pane){
     pane.querySelectorAll('img').forEach(function(img){
-      if(!img.complete) img.addEventListener('load', go, {once: true});
+      if(!img.complete && (img.compareDocumentPosition(el) & 4)){
+        imgs.push(img);
+        img.addEventListener('load', go, {once: true});
+      }
     });
   }
-  setTimeout(function(){ go(); cleanup(); }, 450);
+  setTimeout(function(){ go(); cancel(); }, 450);
 }
 function route(){
   var h = decodeURIComponent(location.hash.slice(1)) || 'home';
